@@ -1,0 +1,17 @@
+services:
+  filebrowser:
+    image: filebrowser/filebrowser:v2.32.0
+    container_name: filebrowser-dev
+    ports:
+      - "8080:80"
+    volumes:
+      - /:/srv
+      - data:/data
+    environment:
+      FB_DATABASE: /data/database.db
+    restart: unless-stopped
+    labels:
+      tsdproxy.enable: true
+      tsdproxy:ephemeral: false
+volumes:
+  data:

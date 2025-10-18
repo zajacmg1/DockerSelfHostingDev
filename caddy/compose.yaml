@@ -1,0 +1,16 @@
+services:
+  caddy:
+    image: jasonc/caddy-cloudflare:2
+    container_name: caddy-dev
+    network_mode: host
+    environment:
+      CLOUDFLARE_API_TOKEN: tKjxfWydWFeLTLJp59vZ8fCL-sAFGi7Lm9AjL6oH
+    volumes:
+      - /opt/docker/caddy/etc/caddy/Caddyfile:/etc/caddy/Caddyfile
+      - /opt/docker/caddy/data:/data
+      - /opt/docker/caddy/config:/config
+    restart: unless-stopped
+
+volumes:
+  data:
+  config:
